@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>#005 Social Automation Simulator — Intermediate</title>
+<link rel="stylesheet" href="style.css"></head><body>
+<header>
+<svg viewBox="0 0 64 64" aria-label="Simulator logo"><circle cx="20" cy="32" r="9" fill="none" stroke="#f0b64a" stroke-width="4"/><circle cx="46" cy="16" r="7" fill="none" stroke="#8fd6a4" stroke-width="4"/><circle cx="46" cy="48" r="7" fill="none" stroke="#7ab8f5" stroke-width="4"/><path d="M28 27 L40 19 M28 37 L40 45" stroke="#e8e6df" stroke-width="3"/></svg>
+<div><h1>#005 &nbsp;Social Automation Simulator</h1><div class="sub">Intermediate &middot; Local simulation only</div></div>
+</header>
+<div class="banner"><strong>SIMULATION:</strong> This is a local simulator for learning how a post queue works. It does <strong>not</strong> connect to any social network, does not log in anywhere, and never posts anything real. All “posted” results and engagement numbers are simulated on this device.</div>
+<main>
+<section class="clock"><div><div style="font-size:11px;letter-spacing:1px;color:#a9adba">SIMULATED CLOCK</div><b id="clock">Day 1 · 09:00</b></div>
+<button id="runBtn">Run simulation</button><button class="ghost" id="advanceBtn">Advance 30 min</button>
+<label style="margin:0">Speed <select id="speed" style="width:auto"><option value="1">1 min / sec</option><option value="10" selected>10 min / sec</option><option value="60">60 min / sec</option></select></label>
+<button class="ghost" id="resetBtn">Reset simulation</button><span id="runState">Paused</span></section>
+<section class="stats" id="stats"></section>
+<div class="grid">
+<section class="card"><h2>Compose simulated post</h2>
+<form id="postForm" novalidate>
+<label for="platform">Simulated platform</label>
+<select id="platform"><option value="MicroBlog">MicroBlog (280 chars)</option><option value="PhotoFeed">PhotoFeed (2200 chars)</option><option value="ProNetwork">ProNetwork (3000 chars)</option></select>
+<label for="text">Post text *</label><textarea id="text" placeholder="Write a simulated post…"></textarea>
+<div class="count" id="charCount">0 / 280</div>
+<label for="delay">Schedule: minutes from simulated now *</label><input id="delay" type="number" min="0" step="1" value="30">
+<label for="template">Template (optional)</label>
+<select id="template"><option value="">— none —</option><option value="announce">Announcement</option><option value="tip">Quick tip</option><option value="question">Question</option></select>
+<div id="msg" role="alert"></div>
+<button type="submit">Add to simulated queue</button>
+</form>
+<p style="color:#a9adba;font-size:13px">Queue and log persist in localStorage on this device only.</p>
+</section>
+<div>
+<section class="card" style="margin-bottom:16px"><h2>Simulated queue</h2>
+<div class="toolbar"><input id="q" type="search" placeholder="Search posts…">
+<select id="statusFilter"><option value="">All statuses</option><option value="queued">Queued</option><option value="posted">Posted (simulated)</option><option value="cancelled">Cancelled</option></select>
+<select id="platformFilter"><option value="">All platforms</option><option>MicroBlog</option><option>PhotoFeed</option><option>ProNetwork</option></select></div>
+<div id="queue"></div></section>
+<section class="card"><h2>Simulation log</h2><div id="log"></div></section>
+</div></div>
+</main>
+<footer>Built by MITHAIGHAR TOUFIQ</footer>
+<script src="script.js"></script>
+</body></html>
